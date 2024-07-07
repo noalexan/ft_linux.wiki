@@ -64,6 +64,8 @@ To get started with the `ft_linux` project, follow these steps:
 	then, use `mount` to mount parts on your system:  
   
 	```sh
+	export LFS=/mnt/lfs
+	sudo mkdir -pv $LFS
 	sudo mount /dev/loop0p2 $LFS
 	sudo mkdir -v $LFS/boot
 	sudo mount /dev/loop0p1 $LFS/boot

@@ -1,0 +1,92 @@
+For this step you need to switch user to `root` by using:  
+```sh
+sudo su -
+```
+
+And, a very important point, you have to keep the `$LFS` var set.  
+**If you make a mistake while installing a packet, you can make your Operating System unusable!**  
+Remind to check if `$LFS` is still set  
+```sh
+export LFS=/mnt/lfs
+```
+
+1. **Download all needed packages**  
+There is a list who contains all download links.  
+Just get it by using:  
+
+```sh
+wget https://www.linuxfromscratch.org/lfs/view/stable/wget-list-sysv
+```
+
+Then, you have to list, now download time!  
+
+```sh
+# Prepare the destination dir
+mkdir -v $LFS/sources
+chmod -v a+wt $LFS/sources
+
+# And...
+wget --input-file=wget-list-sysv --continue --directory-prefix=$LFS/sources
+```
+
+When you finished to download all tarball and some patches you can check the integrity of each ones
+
+```sh
+wget https://www.linuxfromscratch.org/lfs/view/stable/md5sums --directory-prefix=$LFS/sources
+
+pushd $LFS/sources
+  md5sum -c md5sums
+popd
+```
+
+If you made the mistake of "Downloading without be root" you can change owner but take care, you are not supposed to be a standard user right now...
+
+```sh
+chown root:root $LFS/sources/*
+```
+
+2. **Creating of minimal directory layout**  
+Now, you are going to create your first "real" directories for your filesystem.  
+
+```sh
+mkdir -pv $LFS/{etc,var} $LFS/usr/{bin,lib,sbin}
+
+for i in bin lib sbin; do
+  ln -sv usr/$i $LFS/$i
+done
+
+case $(uname -m) in
+  x86_64)
+    mkdir -pv $LFS/usr/lib64
+    ln -sv usr/lib64 $LFS/lib64
+  ;;
+esac
+
+# This is a temporary directory who will contains cross-compiling tools
+mkdir -pv $LFS/tools
+```
+
+This directories will contains all configurations, libs, tools, etc. for all programs that you decided to install  
+
+3. **Creating `lfs` user**  
+The `lfs` will be used to setup your LFS until you are able to `chroot` inside as `root`  
+
+```sh
+groupadd lfs
+useradd -s /bin/bash -g lfs -m -k /dev/null lfs
+
+# Set a password for your new user
+passwd lfs
+
+# Give him access to all your LFS to install tools as you want
+chown -v lfs $LFS/{usr{,/*},lib,var,etc,bin,sbin,tools}
+case $(uname -m) in
+  x86_64) chown -v lfs $LFS/lib64 ;;
+esac
+```
+
+Then, take place in his body...
+
+```sh
+su - lfs
+```
