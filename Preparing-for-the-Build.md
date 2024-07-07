@@ -85,8 +85,46 @@ case $(uname -m) in
 esac
 ```
 
-Then, take place in his body...
+Then, take place in his body...  
 
 ```sh
 su - lfs
+```
+
+### • **Set the `lfs` user environment**  
+Generate your config with this commands.  
+It will set your needed variable on each login.  
+
+```sh
+cat > ~/.bash_profile << "EOF"
+exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash
+EOF
+```
+
+```sh
+cat > ~/.bashrc << "EOF"
+set +h
+umask 022
+LFS=$LFS
+LC_ALL=POSIX
+LFS_TGT=$(uname -m)-lfs-linux-gnu
+PATH=/usr/bin
+if [ ! -L /bin ]; then PATH=/bin:$PATH; fi
+PATH=$LFS/tools/bin:$PATH
+CONFIG_SITE=$LFS/usr/share/config.site
+export LFS LC_ALL LFS_TGT PATH CONFIG_SITE
+EOF
+
+# Optional, it make the `make` command able to spawn $(nproc) threads.
+# It can decrease your build time but also generate error on package who
+# does not support the `-j` argument
+cat >> ~/.bashrc << "EOF"
+export MAKEFLAGS=-j$(nproc)
+EOF
+```
+
+All done! There is nothing left to enable this config  
+
+```sh
+source ~/.bash_profile
 ```

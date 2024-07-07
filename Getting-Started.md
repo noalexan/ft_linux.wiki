@@ -8,10 +8,10 @@ cd ft_linux
 
 ### • **Create ISO**  
 Then the project cloned, you'll need first an iso file to build your LFS in.  
-It will fill (and create if not exists) `ft_linux-x86_64.iso` with `0x00` on `16GiB`:  
+It will fill (and create if not exists) `ft_linux-<your arch>.iso` with `0x00` on `16GiB`:  
 
 ```sh
-dd if=/dev/zero of=ft_linux-x86_64.iso count=16384 bs=1M status=progress
+dd if=/dev/zero of=ft_linux-$(uname -m).iso count=16384 bs=1M status=progress
 ```
 
 ### • **Create Partitions**  
@@ -22,7 +22,7 @@ Here we are going to create a `GUID Partition Table` (`GPT`) with:
 * `primary` part with the rest
 
 ```sh
-fdisk ft_linux-x86_64.iso << EOF
+fdisk ft_linux-$(uname -m).iso << EOF
 g
 n
 1
@@ -45,7 +45,7 @@ Your iso file is ready! Now you have to learn `How to mount ISO file on a linux 
 It is easy as pie, you just need to:  
 
 ```sh
-sudo losetup --part-scan --find --show ft_linux-x86_64.iso
+sudo losetup --part-scan --find --show ft_linux-$(uname -m).iso
 ```
 
 It will map your iso file into a loop device to interact with.  
