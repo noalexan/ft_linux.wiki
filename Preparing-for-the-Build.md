@@ -10,7 +10,7 @@ Remind to check if `$LFS` is still set
 export LFS=/mnt/lfs
 ```
 
-### • **Download all needed packages**  
+### **Download all needed packages**  
 There is a list who contains all download links.  
 Just get it by using:  
 
@@ -45,7 +45,7 @@ If you made the mistake of "Downloading without be root" you can change owner bu
 chown root:root $LFS/sources/*
 ```
 
-### • **Creating of minimal directory layout**  
+### **Creating of minimal directory layout**  
 Now, you are going to create your first "real" directories for your filesystem.  
 
 ```sh
@@ -68,7 +68,7 @@ mkdir -pv $LFS/tools
 
 This directories will contains all configurations, libs, tools, etc. for all programs that you decided to install  
 
-### • **Creating `lfs` user**  
+### **Creating `lfs` user**  
 The `lfs` will be used to setup your LFS until you are able to `chroot` inside as `root`  
 
 ```sh
@@ -91,7 +91,7 @@ Then, take place in his body...
 su - lfs
 ```
 
-### • **Set the `lfs` user environment**  
+### **Set the `lfs` user environment**  
 Generate your config with this commands.  
 It will set your needed variable on each login.  
 

@@ -1,12 +1,12 @@
 To get started with the `ft_linux` project, follow these steps:  
 
-### • **Clone the Repository**  
+### **Clone the Repository**  
 ```sh
 git clone https://github.com/noalexan/ft_linux.git
 cd ft_linux
 ```
 
-### • **Create ISO**  
+### **Create ISO**  
 Then the project cloned, you'll need first an iso file to build your LFS in.  
 It will fill (and create if not exists) `ft_linux-<your arch>.iso` with `0x00` on `16GiB`:  
 
@@ -14,7 +14,7 @@ It will fill (and create if not exists) `ft_linux-<your arch>.iso` with `0x00` o
 dd if=/dev/zero of=ft_linux-$(uname -m).iso count=16384 bs=1M status=progress
 ```
 
-### • **Create Partitions**  
+### **Create Partitions**  
 Now your iso file created you'll need few partitions.  
 Here we are going to create a `GUID Partition Table` (`GPT`) with:
 * `boot` part with `1G`
@@ -40,7 +40,7 @@ w
 EOF
 ```
 
-### • **Mounting**  
+### **Mounting**  
 Your iso file is ready! Now you have to learn `How to mount ISO file on a linux device?`.  
 It is easy as pie, you just need to:  
 
