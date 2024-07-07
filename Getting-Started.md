@@ -1,5 +1,3 @@
-# Getting Started
-
 To get started with the `ft_linux` project, follow these steps:
 
 1. **Clone the Repository**:
