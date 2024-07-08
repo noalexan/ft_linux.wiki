@@ -45,7 +45,7 @@ Your iso file is ready! Now you have to learn `How to mount ISO file on a linux 
 It is easy as pie, you just need to:  
 
 ```sh
-sudo losetup --part-scan --find --show ft_linux-$(uname -m).iso
+sudo losetup --partscan --find --show ft_linux-$(uname -m).iso
 ```
 
 It will map your iso file into a loop device to interact with.  
@@ -67,7 +67,7 @@ then, use `mount` to mount parts on your system:
 export LFS=/mnt/lfs
 sudo mkdir -pv $LFS
 sudo mount /dev/loop0p2 $LFS
-sudo mkdir -v $LFS/boot
+sudo mkdir -pv $LFS/boot
 sudo mount /dev/loop0p1 $LFS/boot
 ```
 
@@ -80,4 +80,15 @@ sudo umount /dev/loop0p2
 
 # Then, detach your loop device
 sudo losetup -d /dev/loop0
+```
+
+### **Copy scripts**
+You have disk mounted.  
+Now, to make the script execution simplier, copy them at the root of your lfs  
+
+```sh
+sudo cp -v *.sh $LFS
+
+# Make sure they have execute permission
+sudo chmod -v a+x $LFS/*.sh
 ```
