@@ -98,7 +98,7 @@ Setup completed... yes!
 Now run this script to install packets.  
 
 ```sh
-./additional-temporary-tools.sh
+/scripts/additional-temporary-tools.sh
 ```
 
 ### **Cleaning**  

@@ -10,5 +10,5 @@ First, take care `$LFS` is still there!
 Then, you can decompress, build, install and cleanup using `cross-toolchain.sh`  
 
 ```sh
-./cross-toolchain.sh
+$LFS/scripts/cross-toolchain.sh
 ```

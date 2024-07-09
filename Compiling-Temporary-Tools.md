@@ -6,5 +6,5 @@ Here, again, run as `lfs` user and check with `env` if all needed variables is t
 And this time the script to launch is... `temporary-tools.sh`!
 
 ```sh
-./temporary-tools.sh
+$LFS/scripts/temporary-tools.sh
 ```

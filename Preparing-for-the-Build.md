@@ -1,4 +1,5 @@
 For this step you need to switch user to `root` by using:  
+
 ```sh
 sudo su -
 ```
@@ -6,6 +7,7 @@ sudo su -
 And, a very important point, you have to keep the `$LFS` var set.  
 **If you make a mistake while installing a packet, you can make your Operating System unusable!**  
 Remind to check if `$LFS` is still set  
+
 ```sh
 export LFS=/mnt/lfs
 ```

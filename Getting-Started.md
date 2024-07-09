@@ -23,16 +23,19 @@ Here we are going to create a `GUID Partition Table` (`GPT`) with:
 
 ```sh
 fdisk ft_linux-$(uname -m).iso << EOF
-g
+o
 n
+p
 1
 
 +1G
 n
+p
 3
 
 +2G
 n
+p
 2
 
 
@@ -75,8 +78,8 @@ If you want to unbind your iso file:
 
 ```sh
 # unmount parts
-sudo umount /dev/loop0p1
-sudo umount /dev/loop0p2
+sudo umount -v /dev/loop0p1
+sudo umount -v /dev/loop0p2
 
 # Then, detach your loop device
 sudo losetup -d /dev/loop0
@@ -87,8 +90,8 @@ You have disk mounted.
 Now, to make the script execution simplier, copy them at the root of your lfs  
 
 ```sh
-sudo cp -v *.sh $LFS
+sudo cp -rv scripts $LFS
 
 # Make sure they have execute permission
-sudo chmod -v a+x $LFS/*.sh
+sudo chmod -v a+x $LFS/scripts/*
 ```
